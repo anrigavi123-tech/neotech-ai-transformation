@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Propuesta de 30X para que Neotech mida el impacto de la IA en ingeniería con datos de entrega y calidad.">
+  <title>Neotech × 30X | Piloto de IA en ingeniería</title>
+  <style>
+    :root{color-scheme:light;--paper:#f6f7f1;--ink:#13221a;--muted:#4a5c51;--line:#d8e0d5;--dark:#111e17;--lime:#d5fb73;--white:#fff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2{line-height:1.07;letter-spacing:-.055em}
+    h1{font-size:clamp(2.7rem,7.8vw,6.25rem);margin-bottom:1.3rem}
+    h2{font-size:clamp(2rem,4.6vw,3.65rem);margin-bottom:1rem}
+    h3{font-size:1.18rem;line-height:1.3;margin-bottom:.55rem}
+    p,a,li{overflow-wrap:break-word}
+    a{color:inherit;text-underline-offset:.22em}
+    :focus-visible{outline:3px solid #568600;outline-offset:5px}
+    .dark :focus-visible{outline-color:var(--lime)}
+    .wrap{width:min(1120px,calc(100% - 48px));margin:auto}
+    .dark{background:var(--dark);color:var(--white)}
+    .top{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #3c4e42}
+    .brand{display:flex;align-items:center;gap:13px;font-weight:750;letter-spacing:-.02em}
+    .brand img{width:68px;height:auto;display:block}
+    .top nav{display:flex;gap:clamp(.8rem,3vw,2rem);font-size:.9rem}
+    .top a{text-decoration:none}
+    .top a:hover{text-decoration:underline}
+    .hero{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:clamp(2rem,5vw,5rem);padding:clamp(3.8rem,8vw,7rem) 0}
+    .eyebrow{font-size:.78rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em;margin-bottom:1rem}
+    .hero .eyebrow{color:var(--lime)}
+    .hero h1 span{color:var(--lime)}
+    .hero .lead{font-size:clamp(1.08rem,2vw,1.3rem);max-width:36rem;color:#d9e5d9;margin-bottom:1.65rem}
+    .button,button{display:inline-flex;align-items:center;justify-content:center;border-radius:.42rem;border:1px solid transparent;font:inherit;font-weight:730;min-height:46px;padding:.62rem 1.05rem;text-decoration:none;cursor:pointer}
+    .button{color:var(--dark);background:var(--lime)}
+    .button:hover{background:#edffb8}
+    .flow{list-style:none;margin:0;padding:1.4rem 1.4rem 1.4rem 1.9rem;border:1px solid #4b604f;border-radius:.85rem;background:#1b2b21}
+    .flow li{position:relative;border-left:1px solid #70816d;padding:0 0 1.2rem 1.2rem;color:#d9e5d9}
+    .flow li:last-child{padding-bottom:0;border-color:transparent}
+    .flow li::before{content:"";position:absolute;top:.43em;left:-.29em;width:.54em;height:.54em;border-radius:50%;background:var(--lime)}
+    .flow strong{display:block;color:#fff}
+    section{padding:clamp(2.65rem,6vw,5rem) 0;border-bottom:1px solid var(--line);scroll-margin-top:24px}
+    .sub{max-width:47rem;color:var(--muted);font-size:1.07rem}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.7rem}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:.75rem;padding:clamp(1.05rem,2.6vw,1.7rem)}
+    .card p:last-child,.card ul:last-child,.cta p:last-child{margin-bottom:0}
+    .card ul,.steps{padding-left:1.2rem}
+    .card li,.steps li{margin:.35rem 0}
+    .metric{font-size:clamp(2.2rem,5vw,3.7rem);font-weight:800;letter-spacing:-.065em;line-height:1;margin-bottom:.7rem;color:#21482b}
+    .small{font-size:.93rem;color:var(--muted)}
+    .program .grid{margin-bottom:1rem}
+    .pilot>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.6rem 0}
+    details{padding:1rem 1.15rem;border:1px solid var(--line);border-radius:.65rem;background:var(--white)}
+    details summary{font-weight:750;cursor:pointer}
+    dl{margin:1rem 0 0}
+    dt{font-weight:750}
+    dd{margin:0 0 .65rem;color:var(--muted)}
+    .download{background:var(--ink);color:#fff}
+    .download:hover{background:#284835}
+    .outcome{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(1.5rem,5vw,4rem)}
+    .cta{border-radius:.85rem;padding:clamp(1.4rem,4vw,3rem);margin:2.5rem auto 0;display:flex;align-items:center;justify-content:space-between;gap:1.3rem}
+    .cta h2{font-size:clamp(1.65rem,4vw,2.6rem)}
+    .cta p{color:#d9e5d9;margin:0}
+    .cta .button{flex-shrink:0}
+    footer{padding:1.8rem 0 2.4rem;color:var(--muted);font-size:.89rem}
+    @media(max-width:740px){.wrap{width:calc(100% - 36px)}.hero,.outcome{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column}}
+    @media(max-width:520px){.top{align-items:flex-start;flex-direction:column;padding:1rem 0}.grid,.pilot>div{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{.dark{background:#fff;color:#000}.hero h1 span,.hero .eyebrow,.hero .lead,.flow li,.flow strong,.cta p{color:#000}.flow{background:#fff}.top nav,.button,.download{display:none}.wrap{width:100%}section,.hero{padding:1.3rem 0}.grid,.pilot>div{gap:.6rem}.card,details{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <header class="dark">
+    <div class="wrap top">
+      <div class="brand"><img alt="30X" width="68" height="23" src="https://framerusercontent.com/images/plKdkblus7WHMAC87JhoWVbrM84.webp?width=1500&amp;height=515"><span aria-hidden="true">×</span><span>Neotech</span></div>
+      <nav aria-label="Secciones"><a href="#programa">Programa</a><a href="#evidencia">Evidencia</a><a href="#piloto">Piloto</a></nav>
+    </div>
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Propuesta para Dirección de Tecnología</p>
+        <h1>Medir el impacto de la IA <span>en ingeniería</span></h1>
+        <p class="lead">Un piloto de AI Transformation para que Neotech pueda decidir, con datos de entrega y calidad, en qué tareas conviene usar IA.</p>
+        <a class="button" href="#piloto">Ver el piloto</a>
+      </div>
+      <ol class="flow" aria-label="Pasos del piloto">
+        <li><strong>Elegir un flujo</strong>Integraciones o atención de tickets.</li>
+        <li><strong>Levantar la línea base</strong>Usar eventos del repositorio o la mesa de ayuda.</li>
+        <li><strong>Comparar tareas equivalentes</strong>Registrar el uso de IA, los tiempos y el retrabajo.</li>
+        <li><strong>Decidir con los datos</strong>Escalar, ajustar o parar el piloto.</li>
+      </ol>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="programa" class="program" aria-labelledby="programa-title">
+      <h2 id="programa-title">Qué incluye AI Transformation</h2>
+      <p class="sub">El programa busca que los líderes salgan con un diagnóstico, una hoja de ruta y un plan de 90 días. Neotech puede usar como caso uno de sus flujos de desarrollo, integraciones o soporte. <a href="https://neotech.com.co/">Servicios de Neotech</a></p>
+      <div class="grid">
+        <article class="card">
+          <h3>Sesiones y mentorías</h3>
+          <ul>
+            <li>3 semanas, 8 sesiones en vivo y 2 mentorías.</li>
+            <li>Cohorte del 1 de diciembre de 2026, con sesiones principales a las 6 p. m. de Colombia y grabaciones disponibles.</li>
+            <li>Q&amp;A de cierre con Daniel Rabinovich.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Trabajo aplicado al equipo</h3>
+          <ul>
+            <li>Retroalimentación sobre el diagnóstico y revisión de casos para decidir qué construir y qué comprar.</li>
+            <li>Identificación de responsables, reglas de gobernanza y criterios para priorizar proyectos.</li>
+            <li>Opción de que participen varios líderes de Neotech. El acompañamiento confirmado ocurre en las sesiones y mentorías del programa.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="small">La duración de cada sesión, el total de horas y el listado oficial de plantillas quedan por confirmar con 30X. Esta propuesta incluye una ficha de piloto para Neotech. <a href="https://30x.com/ai-transformation">Agenda oficial de 30X</a></p>
+    </section>
+
+    <section id="evidencia" aria-labelledby="evidencia-title">
+      <h2 id="evidencia-title">Dos casos medidos sin story points</h2>
+      <p class="sub">Los estudios midieron trabajo real. La diferencia entre sus resultados ayuda a decidir qué probar y qué medir dentro de Neotech.</p>
+      <div class="grid">
+        <article class="card">
+          <p class="metric">+26,08 %</p>
+          <h3>Tareas completadas</h3>
+          <p>Tres experimentos de campo en Microsoft, Accenture y otra empresa Fortune 100 reunieron a 4.867 desarrolladores. El efecto promedio combinado con acceso al asistente de IA fue un aumento de 26,08 % en las tareas completadas.</p>
+          <p class="small"><a href="https://pubsonline.informs.org/doi/abs/10.1287/mnsc.2025.00535">Cui y coautores, Management Science</a></p>
+        </article>
+        <article class="card">
+          <p class="metric">+19 %</p>
+          <h3>Tiempo para completar tareas</h3>
+          <p>METR observó que 16 mantenedores experimentados tardaron 19 % más usando IA en 246 tareas de repositorios que ya conocían. El estudio corresponde a herramientas y condiciones de la primera mitad de 2025.</p>
+          <p class="small"><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">Estudio de METR</a> · <a href="https://metr.org/blog/2026-02-24-uplift-update/">Actualización de 2026</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="piloto" class="pilot" aria-labelledby="piloto-title">
+      <h2 id="piloto-title">Qué medir en Neotech</h2>
+      <p class="sub">Proponemos empezar con un repositorio y un tipo de integración. El flujo de soporte también es una buena opción si los eventos de tickets están mejor registrados.</p>
+      <div>
+        <details open>
+          <summary>Desarrollo e integraciones</summary>
+          <dl>
+            <dt>Indicador principal</dt><dd>Mediana de horas desde la apertura del pull request hasta su integración. Registrar cuántos cambios se midieron.</dd>
+            <dt>Fuente</dt><dd>Eventos del repositorio, más CI/CD e incidentes si están disponibles.</dd>
+            <dt>Control de calidad</dt><dd>Defectos o retrabajos vinculados al cambio. Si hay datos de despliegue, registrar también fallos que requirieron intervención.</dd>
+          </dl>
+        </details>
+        <details>
+          <summary>Soporte técnico</summary>
+          <dl>
+            <dt>Indicador principal</dt><dd>Mediana de horas desde la apertura hasta la resolución de tickets de la misma clase y prioridad.</dd>
+            <dt>Fuente</dt><dd>Eventos y estados del portal de tickets.</dd>
+            <dt>Control de calidad</dt><dd>Porcentaje de tickets reabiertos dentro de una ventana acordada, con su denominador.</dd>
+          </dl>
+        </details>
+      </div>
+      <ol class="steps">
+        <li>Elegir un flujo, definir un resultado de entrega y un control de calidad, y acordar quién registra los datos.</li>
+        <li>Levantar una línea base de 2 a 4 semanas si hay historial suficiente. Comparar tareas de tipo y alcance similar, dejando registrado cuándo se usó IA.</li>
+        <li>Si la asignación lo permite, alternar tareas similares con y sin IA. Revisar volumen, tiempos y calidad en conjunto antes de decidir.</li>
+      </ol>
+      <p class="small">Si Neotech dispone de datos de producción, puede sumar el tiempo del commit al despliegue y la tasa de despliegues fallidos. <a href="https://dora.dev/guides/dora-metrics/">Métricas de entrega de DORA</a></p>
+      <a class="button download" id="descarga" download="ficha-piloto-neotech.csv" href="data:text/csv;charset=utf-8,Campo%3BDefinicion%3BResponsable%3BValor%0AFlujo%3BRepositorio%20o%20cola%20de%20tickets%3BLider%20del%20piloto%3B%0AIndicador%20de%20entrega%3BMediana%20de%20horas%20y%20numero%20de%20tareas%3BDueno%20de%20datos%3B%0AIndicador%20de%20calidad%3BDefectos%20o%20reaperturas%20en%20una%20ventana%20acordada%3BCalidad%3B%0ALinea%20base%3BPeriodo%20y%20valores%20medidos%3BDueno%20de%20datos%3B%0ARevision%3BEscalar%2C%20ajustar%20o%20detener%20el%20piloto%3BSponsor%20CTO%3B">Descargar ficha del piloto (CSV)</a>
+    </section>
+
+    <section class="outcome" aria-labelledby="salida-title">
+      <div>
+        <h2 id="salida-title">Con qué saldría el equipo</h2>
+        <p class="sub">El entregable del programa es un diagnóstico, una hoja de ruta y un plan de 90 días. Para Neotech, proponemos convertir ese plan en una ficha de piloto que Dirección de Tecnología pueda revisar y aprobar.</p>
+      </div>
+      <div class="card">
+        <h3>Criterios propuestos para dar por lista la ficha</h3>
+        <ul>
+          <li>Flujo elegido, indicador y control de calidad con fórmulas y fuentes claras.</li>
+          <li>Cuatro responsabilidades asignadas por Neotech. Dirección patrocina y toma la decisión, el líder del piloto coordina, el dueño de datos calcula las métricas y calidad revisa el retrabajo.</li>
+          <li>Línea base inicial cuando los datos estén disponibles, más una fecha y un criterio para revisar el piloto.</li>
+        </ul>
+        <p class="small">La implementación en producción depende de los accesos, la integración y la ejecución del equipo. El impacto se valida con el piloto.</p>
+      </div>
+    </section>
+
+    <aside class="cta dark" aria-labelledby="cta-title">
+      <div><h2 id="cta-title">Validemos el primer flujo</h2><p>En 20 minutos podemos elegir el caso y revisar qué datos tiene disponibles Neotech.</p></div>
+      <a class="button" href="mailto:ricardo@30x.com?subject=Piloto%20de%20IA%20para%20Neotech">Coordinar con Ricardo</a>
+    </aside>
+  </main>
+  <footer class="wrap">Propuesta de 30X para Neotech · AI Transformation for Enterprises</footer>
+</body>
+</html>
