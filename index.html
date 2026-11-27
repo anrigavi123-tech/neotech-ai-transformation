@@ -2,192 +2,579 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
+  <title>Neotech × 30X · Piloto de IA en ingeniería</title>
   <meta name="description" content="Propuesta de 30X para que Neotech mida el impacto de la IA en ingeniería con datos de entrega y calidad.">
-  <title>Neotech × 30X | Piloto de IA en ingeniería</title>
+  <meta property="og:title" content="Neotech × 30X · Piloto de IA en ingeniería">
+  <meta property="og:description" content="Un piloto de AI Transformation para decidir con datos en qué tareas conviene usar IA.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#070a08">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-30x-v2.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon-30x.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;800&family=Share+Tech+Mono&display=swap">
+  <script>document.documentElement.classList.add('js')</script>
   <style>
-    :root{color-scheme:light;--paper:#f6f7f1;--ink:#13221a;--muted:#4a5c51;--line:#d8e0d5;--dark:#111e17;--lime:#d5fb73;--white:#fff}
+    /* Layout: la consola de Neotech abre la página (el piloto corriendo en una terminal),
+       el cuerpo es un informe blanco con etiquetas de consola, y cierra otra vez en consola. */
+    :root{
+      color-scheme:light;
+      --void:#070a08;        /* fondo consola Neotech */
+      --console:#0e1611;     /* paneles sobre la consola */
+      --rule-dark:#1f2d24;
+      --signal:#4caf50;      /* verde Neotech */
+      --signal-ink:#2e7d32;  /* verde legible sobre blanco */
+      --signal-soft:#e9f5ea;
+      --paper:#ffffff;
+      --mist:#f4f7f4;
+      --ink:#0e1511;
+      --muted:#56635a;
+      --muted-dark:#9fb2a4;
+      --line:#e1e8e2;
+      --warn:#d98a00;        /* semántico: resultado desfavorable */
+      --warn-ink:#8f5600;
+      --f-display:"Orbitron","Eurostile","Arial Black",sans-serif;
+      --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+      --f-mono:"Share Tech Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+      --gutter:max(20px, env(safe-area-inset-left, 0px));
+      --gutter-r:max(20px, env(safe-area-inset-right, 0px));
+      --ease:cubic-bezier(.2,.7,.1,1);
+    }
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
-    h1,h2,h3,p{margin-top:0}
-    h1,h2{line-height:1.07;letter-spacing:-.055em}
-    h1{font-size:clamp(2.7rem,7.8vw,6.25rem);margin-bottom:1.3rem}
-    h2{font-size:clamp(2rem,4.6vw,3.65rem);margin-bottom:1rem}
-    h3{font-size:1.18rem;line-height:1.3;margin-bottom:.55rem}
-    p,a,li{overflow-wrap:break-word}
+    [hidden]{display:none!important}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
+    h1,h2,h3,p,ul,ol,dl,figure{margin:0}
+    img{max-width:100%;display:block}
     a{color:inherit;text-underline-offset:.22em}
-    :focus-visible{outline:3px solid #568600;outline-offset:5px}
-    .dark :focus-visible{outline-color:var(--lime)}
-    .wrap{width:min(1120px,calc(100% - 48px));margin:auto}
-    .dark{background:var(--dark);color:var(--white)}
-    .top{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #3c4e42}
-    .brand{display:flex;align-items:center;gap:13px;font-weight:750;letter-spacing:-.02em}
-    .brand img{width:68px;height:auto;display:block}
-    .top nav{display:flex;gap:clamp(.8rem,3vw,2rem);font-size:.9rem}
-    .top a{text-decoration:none}
-    .top a:hover{text-decoration:underline}
-    .hero{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:clamp(2rem,5vw,5rem);padding:clamp(3.8rem,8vw,7rem) 0}
-    .eyebrow{font-size:.78rem;font-weight:750;text-transform:uppercase;letter-spacing:.125em;margin-bottom:1rem}
-    .hero .eyebrow{color:var(--lime)}
-    .hero h1 span{color:var(--lime)}
-    .hero .lead{font-size:clamp(1.08rem,2vw,1.3rem);max-width:36rem;color:#d9e5d9;margin-bottom:1.65rem}
-    .button,button{display:inline-flex;align-items:center;justify-content:center;border-radius:.42rem;border:1px solid transparent;font:inherit;font-weight:730;min-height:46px;padding:.62rem 1.05rem;text-decoration:none;cursor:pointer}
-    .button{color:var(--dark);background:var(--lime)}
-    .button:hover{background:#edffb8}
-    .flow{list-style:none;margin:0;padding:1.4rem 1.4rem 1.4rem 1.9rem;border:1px solid #4b604f;border-radius:.85rem;background:#1b2b21}
-    .flow li{position:relative;border-left:1px solid #70816d;padding:0 0 1.2rem 1.2rem;color:#d9e5d9}
-    .flow li:last-child{padding-bottom:0;border-color:transparent}
-    .flow li::before{content:"";position:absolute;top:.43em;left:-.29em;width:.54em;height:.54em;border-radius:50%;background:var(--lime)}
-    .flow strong{display:block;color:#fff}
-    section{padding:clamp(2.65rem,6vw,5rem) 0;border-bottom:1px solid var(--line);scroll-margin-top:24px}
-    .sub{max-width:47rem;color:var(--muted);font-size:1.07rem}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.7rem}
-    .card{background:var(--white);border:1px solid var(--line);border-radius:.75rem;padding:clamp(1.05rem,2.6vw,1.7rem)}
-    .card p:last-child,.card ul:last-child,.cta p:last-child{margin-bottom:0}
-    .card ul,.steps{padding-left:1.2rem}
-    .card li,.steps li{margin:.35rem 0}
-    .metric{font-size:clamp(2.2rem,5vw,3.7rem);font-weight:800;letter-spacing:-.065em;line-height:1;margin-bottom:.7rem;color:#21482b}
-    .small{font-size:.93rem;color:var(--muted)}
-    .program .grid{margin-bottom:1rem}
-    .pilot>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.6rem 0}
-    details{padding:1rem 1.15rem;border:1px solid var(--line);border-radius:.65rem;background:var(--white)}
-    details summary{font-weight:750;cursor:pointer}
-    dl{margin:1rem 0 0}
-    dt{font-weight:750}
-    dd{margin:0 0 .65rem;color:var(--muted)}
-    .download{background:var(--ink);color:#fff}
-    .download:hover{background:#284835}
-    .outcome{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(1.5rem,5vw,4rem)}
-    .cta{border-radius:.85rem;padding:clamp(1.4rem,4vw,3rem);margin:2.5rem auto 0;display:flex;align-items:center;justify-content:space-between;gap:1.3rem}
-    .cta h2{font-size:clamp(1.65rem,4vw,2.6rem)}
-    .cta p{color:#d9e5d9;margin:0}
-    .cta .button{flex-shrink:0}
-    footer{padding:1.8rem 0 2.4rem;color:var(--muted);font-size:.89rem}
-    @media(max-width:740px){.wrap{width:calc(100% - 36px)}.hero,.outcome{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column}}
-    @media(max-width:520px){.top{align-items:flex-start;flex-direction:column;padding:1rem 0}.grid,.pilot>div{grid-template-columns:1fr}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-    @media print{.dark{background:#fff;color:#000}.hero h1 span,.hero .eyebrow,.hero .lead,.flow li,.flow strong,.cta p{color:#000}.flow{background:#fff}.top nav,.button,.download{display:none}.wrap{width:100%}section,.hero{padding:1.3rem 0}.grid,.pilot>div{gap:.6rem}.card,details{break-inside:avoid}}
+    :focus-visible{outline:2px solid var(--signal);outline-offset:4px;border-radius:2px}
+    .wrap{width:100%;max-width:1200px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter-r)}
+    .tag{font:400 .78rem/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--signal-ink)}
+    .dark .tag{color:var(--signal)}
+    h2{font-weight:700;font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+    h3{font-weight:650;font-size:1.12rem;line-height:1.3;letter-spacing:-.01em}
+    .sub{max-width:62ch;color:var(--muted);font-size:1.07rem}
+    .small{font-size:.9rem;color:var(--muted)}
+    .num{font-variant-numeric:tabular-nums}
+
+    /* Botones */
+    .btn{display:inline-flex;align-items:center;gap:.55rem;min-height:48px;padding:.7rem 1.15rem;border-radius:6px;font:600 .95rem/1 var(--f-body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),background .25s,box-shadow .25s,border-color .25s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-signal{background:var(--signal);color:#04140a;box-shadow:0 0 0 0 rgba(76,175,80,.0)}
+    .btn-signal:hover{box-shadow:0 8px 28px -8px rgba(76,175,80,.7)}
+    .btn-ghost{border-color:#33503b;color:#e8efe9}
+    .btn-ghost:hover{border-color:var(--signal);color:#fff}
+    .btn-ink{background:var(--ink);color:#fff}
+    .btn-ink:hover{background:#1d2b22}
+    .btn svg{width:16px;height:16px;flex:none}
+
+    /* ============ Consola (hero) ============ */
+    .dark{background:var(--void);color:#e8efe9}
+    .hero{position:relative;overflow:hidden;isolation:isolate}
+    #rain{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55;
+      -webkit-mask-image:linear-gradient(90deg,#000 0,transparent 16%,transparent 84%,#000 100%);
+              mask-image:linear-gradient(90deg,#000 0,transparent 16%,transparent 84%,#000 100%)}
+    .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+      background:radial-gradient(60% 55% at 70% 40%,rgba(76,175,80,.13),transparent 70%),
+                 linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/100% 4px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.1rem;border-bottom:1px solid var(--rule-dark)}
+    .brands{display:flex;align-items:center;gap:.9rem}
+    .neo{display:inline-flex;align-items:center;gap:.5rem;font:800 1.05rem/1 var(--f-display);letter-spacing:.12em;text-decoration:none}
+    .neo .dot{width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px var(--signal);animation:pulse 2.4s ease-in-out infinite}
+    .neo b{color:var(--signal);font-weight:800}
+    .times{font:400 .9rem/1 var(--f-mono);color:var(--muted-dark)}
+    .logo30x{width:58px;height:auto;color:#fff}
+    .top nav{display:flex;gap:clamp(.9rem,2.6vw,2rem);font:400 .82rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+    .top nav a{text-decoration:none;color:var(--muted-dark);transition:color .2s}
+    .top nav a:hover{color:var(--signal)}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding-block:clamp(3.5rem,8vw,6.5rem) clamp(2.5rem,5vw,4rem)}
+    .hero-copy{min-width:0;display:grid;gap:1.5rem;justify-items:start}
+    .hero h1{font:800 clamp(2.15rem,5.3vw,4.3rem)/1.08 var(--f-display);letter-spacing:-.01em;text-wrap:balance}
+    .hero h1 .w{display:inline-block}
+    .hero h1 em{font-style:normal;color:var(--signal);text-shadow:0 0 28px rgba(76,175,80,.35)}
+    .js .hero h1 .w{opacity:0;transform:translateY(.45em);animation:rise .8s var(--ease) forwards;animation-delay:calc(var(--i) * 70ms + 150ms)}
+    .lead{font-size:clamp(1.05rem,1.8vw,1.25rem);color:#c9d6cc;max-width:40ch}
+    .actions{display:flex;flex-wrap:wrap;gap:.75rem}
+
+    /* Terminal */
+    .term{min-width:0;border:1px solid #24382b;border-radius:10px;background:linear-gradient(180deg,#0f1912,#0a110c);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(76,175,80,.06) inset}
+    .term-bar{display:flex;align-items:center;gap:.45rem;padding:.7rem .9rem;border-bottom:1px solid #1d2c22;font:400 .78rem/1 var(--f-mono);color:#7f9886}
+    .term-bar i{width:10px;height:10px;border-radius:50%;background:#243a2b}
+    .term-bar i:first-child{background:#3b5a43}
+    .term-bar span{margin-left:.5rem}
+    .term-body{padding:1.1rem 1.15rem 1.3rem;font:400 clamp(.8rem,1.35vw,.92rem)/1.75 var(--f-mono);color:#d7e4da;min-height:16.5em;overflow-x:auto}
+    .term-body p{white-space:pre-wrap;word-break:break-word}
+    .term-body .p{color:var(--signal)}
+    .term-body .ok{color:#7fc983}
+    .term-body .go{color:#fff}
+    .term-body .go b{color:var(--signal);font-weight:400}
+    .caret{display:inline-block;width:.6em;height:1.1em;vertical-align:-.18em;background:var(--signal);animation:blink 1s steps(1) infinite}
+
+    .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule-dark)}
+    .facts div{padding:1.15rem 1.1rem 1.4rem 0;display:grid;gap:.35rem;align-content:start;min-width:0}
+    .facts div+div{padding-left:1.1rem;border-left:1px solid var(--rule-dark)}
+    .facts dt{font:400 .72rem/1.2 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#7f9886}
+    .facts dd{margin:0;font-weight:600;color:#f1f6f2;font-size:.98rem;line-height:1.35}
+
+    /* ============ Informe (cuerpo blanco) ============ */
+    section{padding-block:clamp(3.5rem,8vw,6.5rem);scroll-margin-top:12px}
+    section+section{border-top:1px solid var(--line)}
+    .head{display:grid;gap:.9rem;margin-bottom:clamp(2rem,4vw,3rem);max-width:760px}
+
+    /* Programa: línea de tiempo */
+    .timeline{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;padding:2.1rem 0 0;list-style:none}
+    .timeline::before,.timeline::after{content:"";position:absolute;top:.55rem;left:0;height:2px;border-radius:2px}
+    .timeline::before{right:0;background:var(--line)}
+    .timeline::after{width:100%;background:linear-gradient(90deg,var(--signal),#9ad69d);transform-origin:left;transition:transform 1.6s var(--ease)}
+    .js .timeline:not(.in)::after{transform:scaleX(0)}
+    .stop{position:relative;display:grid;gap:.35rem;align-content:start;min-width:0}
+    .stop::before{content:"";position:absolute;top:-1.95rem;left:0;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--signal);transition:background .4s,box-shadow .4s;transition-delay:calc(var(--i) * 300ms + 300ms)}
+    .timeline.in .stop::before{background:var(--signal);box-shadow:0 0 0 5px var(--signal-soft)}
+    .stop .when{font:400 .78rem/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--signal-ink)}
+    .stop p{color:var(--muted);font-size:.95rem}
+    .stop.qa h3{color:var(--ink)}
+
+    .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:clamp(2.5rem,5vw,3.5rem)}
+    .panel{background:var(--mist);border-radius:10px;padding:clamp(1.25rem,3vw,1.85rem);display:grid;gap:.9rem;align-content:start;min-width:0}
+    .ticks{list-style:none;padding:0;display:grid;gap:.6rem}
+    .ticks li{position:relative;padding-left:1.6rem}
+    .ticks li::before{content:"";position:absolute;left:0;top:.48em;width:.7rem;height:.38rem;border-left:2px solid var(--signal-ink);border-bottom:2px solid var(--signal-ink);transform:rotate(-45deg)}
+
+    .mentors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:1.25rem}
+    .mentor{display:grid;grid-template-columns:48px minmax(0,1fr);gap:.95rem;align-items:start;padding:1.2rem;border:1px solid var(--line);border-radius:10px;transition:border-color .3s,transform .3s var(--ease)}
+    .mentor:hover{border-color:#bcd9be;transform:translateY(-3px)}
+    .mentor img{width:48px;height:48px;object-fit:contain;border-radius:10px;background:var(--mist);padding:6px}
+    .mentor strong{display:block;line-height:1.3}
+    .mentor span{display:block;font-size:.88rem;color:var(--signal-ink);margin:.1rem 0 .35rem}
+    .mentor p{font-size:.9rem;color:var(--muted);line-height:1.5}
+
+    /* Evidencia */
+    .evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+    .study{border:1px solid var(--line);border-radius:10px;padding:clamp(1.3rem,3vw,2rem);display:grid;gap:1rem;align-content:start;min-width:0}
+    .metric{font:800 clamp(2.6rem,6vw,4.2rem)/1 var(--f-display);letter-spacing:-.02em;color:var(--signal-ink)}
+    .study.slow .metric{color:var(--warn-ink)}
+    .scale{display:grid;gap:.45rem}
+    .bar{position:relative;height:12px;border-radius:6px;background:var(--mist);overflow:hidden}
+    .bar i{position:absolute;inset:0 auto 0 0;width:calc(var(--v) / 30 * 100%);border-radius:6px;background:var(--signal);transition:width 1.4s var(--ease) .2s}
+    .slow .bar i{background:var(--warn)}
+    .js .study:not(.in) .bar i{width:0}
+    .ticksx{display:flex;justify-content:space-between;font:400 .72rem/1 var(--f-mono);color:var(--muted)}
+    .cap{font:400 .78rem/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+    .read{margin-top:1.25rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:start;background:var(--ink);color:#e8efe9;border-radius:10px;padding:clamp(1.2rem,3vw,1.6rem)}
+    .read .tag{color:var(--signal);padding-top:.2rem}
+    .read p{max-width:70ch}
+
+    /* Piloto */
+    .tabs{display:inline-flex;gap:.3rem;padding:.3rem;border-radius:8px;background:var(--mist);margin-bottom:1.25rem;flex-wrap:wrap}
+    .tabs button{font:600 .92rem/1 var(--f-body);border:0;background:transparent;color:var(--muted);padding:.75rem 1rem;border-radius:6px;cursor:pointer;min-height:44px;transition:background .25s,color .25s,box-shadow .25s}
+    .tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(14,21,17,.12)}
+    .spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;animation:fade .45s var(--ease)}
+    .spec>div{display:grid;gap:.6rem;align-content:start;padding:1.3rem;border:1px solid var(--line);border-radius:10px;min-width:0}
+    .spec .cap{color:var(--signal-ink)}
+    .formula{font:400 .9rem/1.5 var(--f-mono);background:var(--void);color:#d7e4da;border-radius:6px;padding:.65rem .8rem;overflow-x:auto;white-space:nowrap}
+    .formula b{color:var(--signal);font-weight:400}
+    .steps{list-style:none;padding:0;margin-top:clamp(2rem,4vw,2.75rem);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;counter-reset:s}
+    .steps li{counter-increment:s;display:grid;gap:.6rem;align-content:start;padding-top:1rem;border-top:2px solid var(--ink)}
+    .steps li::before{content:"Paso " counter(s);font:400 .78rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--signal-ink)}
+    .steps p{color:var(--muted)}
+    .pilot-foot{margin-top:2rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+    .pilot-foot p{max-width:62ch}
+
+    /* Salida */
+    .outcome{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+    .outcome .head{margin-bottom:0}
+    .roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:1.5rem}
+    .role{padding:1rem 1.1rem;border-radius:8px;background:var(--signal-soft);display:grid;gap:.2rem}
+    .role strong{font-size:.98rem}
+    .role span{font-size:.9rem;color:var(--muted)}
+    .deliver{display:grid;gap:1rem}
+    .deliver .panel h3{display:flex;align-items:center;gap:.6rem}
+    .deliver .panel h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--signal)}
+
+    /* Cierre */
+    .cta{padding-block:clamp(3.5rem,8vw,6rem);position:relative;overflow:hidden}
+    .cta::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(50% 80% at 85% 100%,rgba(76,175,80,.16),transparent 70%)}
+    .cta-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:2rem;align-items:end}
+    .cta h2{font:800 clamp(1.9rem,4.4vw,3.3rem)/1.1 var(--f-display);letter-spacing:-.01em}
+    .cta h2 em{font-style:normal;color:var(--signal)}
+    .cta p{color:#c9d6cc;margin-top:1rem;max-width:46ch}
+    .contact{display:grid;gap:.75rem;justify-items:start}
+    .contact .mail{font:400 .9rem/1.4 var(--f-mono);color:var(--muted-dark)}
+    .contact .mail a{color:#e8efe9}
+    footer{border-top:1px solid var(--rule-dark);padding-block:1.4rem 1.8rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;font:400 .78rem/1.4 var(--f-mono);letter-spacing:.06em;color:#7f9886}
+
+    /* Revelado al hacer scroll */
+    .js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+    .js .rv.in{opacity:1;transform:none}
+
+    @keyframes rise{to{opacity:1;transform:none}}
+    @keyframes blink{50%{opacity:0}}
+    @keyframes pulse{50%{box-shadow:0 0 2px var(--signal);opacity:.55}}
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+    @media (max-width:960px){
+      .hero-grid,.outcome,.cta-grid{grid-template-columns:minmax(0,1fr)}
+      .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .facts div:nth-child(3){padding-left:0;border-left:0}
+      .facts div:nth-child(n+3){border-top:1px solid var(--rule-dark)}
+      .spec,.steps,.mentors{grid-template-columns:minmax(0,1fr)}
+      .timeline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.6rem}
+      .timeline::before,.timeline::after{display:none}
+      .stop::before{top:-1.4rem}
+      .stop{padding-top:.4rem}
+    }
+    @media (max-width:640px){
+      .top{flex-wrap:wrap}
+      .top nav{width:100%;justify-content:space-between}
+      .two,.evidence,.roles,.timeline{grid-template-columns:minmax(0,1fr)}
+      .read{grid-template-columns:minmax(0,1fr)}
+      .term-body{min-height:0}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      .js .rv,.js .hero h1 .w{opacity:1;transform:none}
+      .js .timeline:not(.in)::after{transform:none}
+      .js .study:not(.in) .bar i{width:calc(var(--v) / 30 * 100%)}
+      #rain{display:none}
+    }
+    @media print{
+      .dark{background:#fff;color:#000}
+      #rain,.top nav,.actions,.cta .contact .btn,.tabs{display:none}
+      .js .rv,.js .hero h1 .w{opacity:1;transform:none}
+    }
   </style>
 </head>
 <body>
-  <header class="dark">
+  <header class="dark hero">
+    <canvas id="rain" aria-hidden="true"></canvas>
     <div class="wrap top">
-      <div class="brand"><img alt="30X" width="68" height="23" src="https://framerusercontent.com/images/plKdkblus7WHMAC87JhoWVbrM84.webp?width=1500&amp;height=515"><span aria-hidden="true">×</span><span>Neotech</span></div>
-      <nav aria-label="Secciones"><a href="#programa">Programa</a><a href="#evidencia">Evidencia</a><a href="#piloto">Piloto</a></nav>
-    </div>
-    <div class="wrap hero">
-      <div>
-        <p class="eyebrow">Propuesta para Dirección de Tecnología</p>
-        <h1>Medir el impacto de la IA <span>en ingeniería</span></h1>
-        <p class="lead">Un piloto de AI Transformation para que Neotech pueda decidir, con datos de entrega y calidad, en qué tareas conviene usar IA.</p>
-        <a class="button" href="#piloto">Ver el piloto</a>
+      <div class="brands">
+        <a class="neo" href="https://neotech.com.co/" aria-label="Neotech"><span class="dot"></span><span>NEO<b>TECH</b></span></a>
+        <span class="times" aria-hidden="true">×</span>
+        <svg class="logo30x" role="img" aria-label="30X" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 371.23"><polygon fill="currentColor" points="133.02 93.4 29.38 90.23 29.38 5.15 226.49 5.15 133.02 93.4"/><polygon fill="#E9FF7B" points="1080 5.16 944.25 5.16 870.7 99.01 797.15 5.16 661.4 5.16 802.82 185.61 661.4 366.07 797.15 366.07 870.7 272.22 944.25 366.07 1080 366.07 938.57 185.61 1080 5.16"/><path fill="currentColor" d="M315.54,243.89c0,25.08-6.98,47.18-20.890,66.23-13.93,19.08-32.66,34.04-56.21,44.87-23.53,10.82-49.91,16.24-79.14,16.24-35.4,0-66.160-6.88-92.29-20.64-26.11-13.73-48.46-35.38-67.01-64.95l77.83-53.1c5.85,9.97,12.9,18.48,21.14,25.51,8.26,7.05,17.37,12.63,27.34,16.77,9.97,4.12,20.96,6.18,32.99,6.18,10.65,0,20.11-1.36,28.37-4.12,8.24-2.76,14.86-6.95,19.83-12.63,5-5.67,7.48-12.63,7.48-20.89,0-8.94-2.76-16.07-8.26-21.39-5.5-5.32-12.45-9.19-20.86-11.6-8.44-2.41-17.63-3.62-27.59-3.62-4.82,0-9.97.43-15.47,1.28-5.5.88-10.67,2.06-15.47,3.62-4.82,1.56-9.29,3.54-13.41,5.93l-23.73-57.750,68.29-65.65h-.08L252.73,5.15h32.49l18.45,43.84-88.330,83.83c6.78,1.43,13.46,3.36,20.01,5.88,15.29,5.85,28.95,13.83,41,23.98,12.03,10.14,21.57,22.17,28.62,36.1,7.03,13.91,10.57,28.95,10.57,45.12Z"/><path fill="currentColor" d="M565.45,366.01c-15.92,3.52-33.27,5.22-52.07,5.22s-36.86-1.76-53.1-5.32c-15.54-3.34-29.73-8.34-42.56-14.96-1.21-.6-2.41-1.23-3.59-1.88-26.99-14.79-47.38-36.1-61.11-63.95-13.76-27.84-20.61-61.01-20.61-99.5s6.15-72.01,20.61-99.5c1.88-3.57,3.84-6.98,5.87-10.24,28.87-46.15,88.88-62.64,136.63-36.48.2.13.43.23.63.35,5.87,3.26,11.35,6.83,16.44,10.8,15.09,11.6,26.89,26.29,35.88,44.46.03.03.03.08.05.1-9.97-5.67-21.69-8.49-35.15-8.49-14.19,0-26.51,2.96-36.91,8.89.08-.13.13-.28.2-.4-7.36,4.14-13.78,9.82-19.23,17.05-13.26,17-19.86,41.5-19.86,73.46,0,7.86.45,15.24,1.330,22.14,2.18,29.22,8.79,55.01,19.81,77.35,13.76,27.84,33.94,49.16,60.58,63.95,13.61,7.56,28.82,13.18,45.62,16.85.18.05.35.08.53.1Z"/><path fill="currentColor" d="M459.75,5.22c15.92-3.52,33.27-5.22,52.07-5.22s36.86,1.76,53.1,5.32c15.54,3.34,29.73,8.34,42.56,14.96,1.21.6,2.41,1.23,3.59,1.88,26.99,14.79,47.38,36.1,61.11,63.95,13.76,27.84,20.61,61.01,20.61,99.5s-6.15,72.01-20.61,99.5c-1.88,3.57-3.84,6.98-5.87,10.24-28.87,46.15-88.88,62.64-136.63,36.48-.2-.13-.43-.23-.63-.35-5.870-3.26-11.35-6.83-16.44-10.8-15.09-11.6-26.89-26.29-35.88-44.46-.03-.03-.03-.08-.05-.1,9.97,5.67,21.69,8.49,35.15,8.49,14.19,0,26.51-2.96,36.91-8.89-.08.13-.13.28-.2.4,7.36-4.14,13.78-9.82,19.23-17.05,13.26-17,19.86-41.5,19.86-73.46,0-7.86-.45-15.24-1.33-22.14-2.18-29.22-8.79-55.01-19.81-77.35-13.76-27.84-33.94-49.16-60.58-63.95-13.61-7.56-28.82-13.18-45.62-16.85-.18-.05-.35-.08-.53-.1Z"/></svg>
       </div>
-      <ol class="flow" aria-label="Pasos del piloto">
-        <li><strong>Elegir un flujo</strong>Integraciones o atención de tickets.</li>
-        <li><strong>Levantar la línea base</strong>Usar eventos del repositorio o la mesa de ayuda.</li>
-        <li><strong>Comparar tareas equivalentes</strong>Registrar el uso de IA, los tiempos y el retrabajo.</li>
-        <li><strong>Decidir con los datos</strong>Escalar, ajustar o parar el piloto.</li>
-      </ol>
+      <nav aria-label="Secciones"><a href="#programa">Programa</a><a href="#evidencia">Evidencia</a><a href="#piloto">Piloto</a><a href="#agendar">Agendar</a></nav>
+    </div>
+
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="tag">[ Propuesta · Dirección de Tecnología ]</p>
+        <h1><span class="w" style="--i:0">Medir</span> <span class="w" style="--i:1">el</span> <span class="w" style="--i:2">impacto</span> <span class="w" style="--i:3">de</span> <span class="w" style="--i:4">la</span> <span class="w" style="--i:5">IA</span> <em><span class="w" style="--i:6">en</span> <span class="w" style="--i:7">ingeniería</span></em></h1>
+        <p class="lead">Un piloto de AI Transformation para que Neotech decida, con datos de entrega y calidad, en qué tareas conviene usar IA.</p>
+        <div class="actions">
+          <a class="btn btn-signal" href="#piloto">Ver el piloto
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+          <a class="btn btn-ghost" href="https://calendly.com/ricardo-30x/30min" target="_blank" rel="noopener">Agendar 30 minutos</a>
+        </div>
+      </div>
+
+      <figure class="term" aria-label="Pasos del piloto">
+        <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>neotech@piloto ~ bash</span></div>
+        <div class="term-body" id="term">
+          <p><span class="p">$</span> neotech piloto:elegir --flujo=integraciones</p>
+          <p class="ok">✓ Flujo elegido · alterno: tickets de soporte</p>
+          <p><span class="p">$</span> neotech piloto:linea-base --semanas=2-4</p>
+          <p class="ok">✓ Línea base desde eventos del repositorio</p>
+          <p><span class="p">$</span> neotech piloto:comparar --con-ia --sin-ia</p>
+          <p class="ok">✓ Uso de IA, tiempos y retrabajo registrados</p>
+          <p><span class="p">$</span> neotech piloto:decidir</p>
+          <p class="go">→ <b>escalar</b> · ajustar · parar <span class="caret" aria-hidden="true"></span></p>
+        </div>
+      </figure>
+    </div>
+
+    <div class="wrap">
+      <dl class="facts">
+        <div><dt>Inicio</dt><dd class="num">Martes 1 de diciembre de 2026</dd></div>
+        <div><dt>Formato</dt><dd>3 semanas en vivo, con mentorías</dd></div>
+        <div><dt>Horario</dt><dd>Martes a jueves · 6:00 p. m. Bogotá</dd></div>
+        <div><dt>Entregable</dt><dd>Roadmap y plan de 90 días</dd></div>
+      </dl>
     </div>
   </header>
 
-  <main class="wrap">
-    <section id="programa" class="program" aria-labelledby="programa-title">
-      <h2 id="programa-title">Qué incluye AI Transformation</h2>
-      <p class="sub">El programa busca que los líderes salgan con un diagnóstico, una hoja de ruta y un plan de 90 días. Neotech puede usar como caso uno de sus flujos de desarrollo, integraciones o soporte. <a href="https://neotech.com.co/">Servicios de Neotech</a></p>
-      <div class="grid">
-        <article class="card">
-          <h3>Sesiones y mentorías</h3>
-          <ul>
-            <li>3 semanas, 8 sesiones en vivo y 2 mentorías.</li>
-            <li>Cohorte del 1 de diciembre de 2026, con sesiones principales a las 6 p. m. de Colombia y grabaciones disponibles.</li>
-            <li>Q&amp;A de cierre con Daniel Rabinovich.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Trabajo aplicado al equipo</h3>
-          <ul>
-            <li>Retroalimentación sobre el diagnóstico y revisión de casos para decidir qué construir y qué comprar.</li>
-            <li>Identificación de responsables, reglas de gobernanza y criterios para priorizar proyectos.</li>
-            <li>Opción de que participen varios líderes de Neotech. El acompañamiento confirmado ocurre en las sesiones y mentorías del programa.</li>
-          </ul>
-        </article>
+  <main>
+    <section id="programa" aria-labelledby="programa-title">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="tag">[ Programa ]</p>
+          <h2 id="programa-title">Qué incluye AI Transformation</h2>
+          <p class="sub">Los líderes salen con un diagnóstico, una hoja de ruta y un plan de 90 días. Neotech puede usar como caso uno de sus flujos de desarrollo, integraciones o soporte. <a href="https://neotech.com.co/">Servicios de Neotech</a></p>
+        </div>
+
+        <ol class="timeline rv" aria-label="Calendario de la cohorte">
+          <li class="stop" style="--i:0"><span class="when">Semana 1 · desde mar 1 dic</span><h3>Diagnóstico y champions</h3><p>Punto de partida de cada área y dueños de la IA.</p></li>
+          <li class="stop" style="--i:1"><span class="when">Semana 2 · desde mar 8 dic</span><h3>Gobernanza y proyectos</h3><p>Control de datos y costos, y la decisión de construir o comprar.</p></li>
+          <li class="stop" style="--i:2"><span class="when">Semana 3 · desde mar 15 dic</span><h3>Equipo y plan de 90 días</h3><p>Los planes se presentan a los mentores para recibir sus comentarios.</p></li>
+          <li class="stop qa" style="--i:3"><span class="when">Sábado 19 dic · cierre</span><h3>Q&amp;A con Daniel Rabinovich</h3><p>Preguntas en vivo con el cocreador del programa.</p></li>
+        </ol>
+
+        <div class="two">
+          <article class="panel rv">
+            <h3>Sesiones y mentorías</h3>
+            <ul class="ticks">
+              <li>3 semanas, 8 sesiones en vivo y 2 mentorías.</li>
+              <li>En línea, de martes a jueves a las 6:00 p. m. de Colombia. Todo queda grabado.</li>
+              <li>Q&amp;A de cierre con Daniel Rabinovich el sábado 19 de diciembre.</li>
+            </ul>
+          </article>
+          <article class="panel rv" style="--d:1">
+            <h3>Trabajo aplicado al equipo</h3>
+            <ul class="ticks">
+              <li>Retroalimentación sobre el diagnóstico y revisión de casos para decidir qué construir y qué comprar.</li>
+              <li>Responsables, reglas de gobernanza y criterios para priorizar proyectos.</li>
+              <li>Pueden participar varios líderes de Neotech. El acompañamiento ocurre en las sesiones y mentorías del programa.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="mentors">
+          <article class="mentor rv"><img src="assets/logos/meli-isotipo.png" alt="Mercado Libre" width="48" height="48"><div><strong>Daniel Rabinovich</strong><span>Número 2 de Mercado Libre</span><p>Cocreador del programa. Cierra la cohorte con un Q&amp;A abierto.</p></div></article>
+          <article class="mentor rv" style="--d:1"><img src="assets/logos/uala-isotipo.png" alt="Ualá" width="48" height="48"><div><strong>Pablo Guzzi</strong><span>Ex Chief Data &amp; AI Officer de Ualá</span><p>Gobernó toda la IA de Ualá. Guía el frente de gobernanza.</p></div></article>
+          <article class="mentor rv" style="--d:2"><img src="assets/logos/wonderful.png" alt="Wonderful" width="48" height="48"><div><strong>José Oberto</strong><span>Field CTO de Wonderful</span><p>Implementa agentes de IA en proyectos desde USD 1 millón.</p></div></article>
+        </div>
+        <p class="small" style="margin-top:1.25rem"><a href="https://30x.com/ai-transformation">Agenda oficial de 30X</a></p>
       </div>
-      <p class="small">La duración de cada sesión, el total de horas y el listado oficial de plantillas quedan por confirmar con 30X. Esta propuesta incluye una ficha de piloto para Neotech. <a href="https://30x.com/ai-transformation">Agenda oficial de 30X</a></p>
     </section>
 
     <section id="evidencia" aria-labelledby="evidencia-title">
-      <h2 id="evidencia-title">Dos casos medidos sin story points</h2>
-      <p class="sub">Los estudios midieron trabajo real. La diferencia entre sus resultados ayuda a decidir qué probar y qué medir dentro de Neotech.</p>
-      <div class="grid">
-        <article class="card">
-          <p class="metric">+26,08 %</p>
-          <h3>Tareas completadas</h3>
-          <p>Tres experimentos de campo en Microsoft, Accenture y otra empresa Fortune 100 reunieron a 4.867 desarrolladores. El efecto promedio combinado con acceso al asistente de IA fue un aumento de 26,08 % en las tareas completadas.</p>
-          <p class="small"><a href="https://pubsonline.informs.org/doi/abs/10.1287/mnsc.2025.00535">Cui y coautores, Management Science</a></p>
-        </article>
-        <article class="card">
-          <p class="metric">+19 %</p>
-          <h3>Tiempo para completar tareas</h3>
-          <p>METR observó que 16 mantenedores experimentados tardaron 19 % más usando IA en 246 tareas de repositorios que ya conocían. El estudio corresponde a herramientas y condiciones de la primera mitad de 2025.</p>
-          <p class="small"><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">Estudio de METR</a> · <a href="https://metr.org/blog/2026-02-24-uplift-update/">Actualización de 2026</a></p>
-        </article>
+      <div class="wrap">
+        <div class="head rv">
+          <p class="tag">[ Evidencia ]</p>
+          <h2 id="evidencia-title">Dos casos medidos sin story points</h2>
+          <p class="sub">Los dos estudios midieron trabajo real y llegaron a resultados opuestos. Esa diferencia es la razón para medir dentro de Neotech antes de escalar.</p>
+        </div>
+        <div class="evidence">
+          <article class="study rv">
+            <p class="cap">Más tareas completadas</p>
+            <p class="metric num" data-count="26.08" data-dec="2">+26,08 %</p>
+            <div class="scale" aria-hidden="true"><div class="bar" style="--v:26.08"><i></i></div><div class="ticksx num"><span>0 %</span><span>10 %</span><span>20 %</span><span>30 %</span></div></div>
+            <p>Tres experimentos de campo en Microsoft, Accenture y otra empresa Fortune 100 reunieron a 4.867 desarrolladores. Con acceso a un asistente de IA, las tareas completadas subieron en promedio 26,08 %.</p>
+            <p class="small"><a href="https://pubsonline.informs.org/doi/abs/10.1287/mnsc.2025.00535">Cui y coautores, Management Science</a></p>
+          </article>
+          <article class="study slow rv" style="--d:1">
+            <p class="cap">Más tiempo por tarea</p>
+            <p class="metric num" data-count="19" data-dec="0">+19 %</p>
+            <div class="scale" aria-hidden="true"><div class="bar" style="--v:19"><i></i></div><div class="ticksx num"><span>0 %</span><span>10 %</span><span>20 %</span><span>30 %</span></div></div>
+            <p>METR observó que 16 mantenedores experimentados tardaron 19 % más usando IA en 246 tareas de repositorios que ya conocían. El estudio corresponde a herramientas y condiciones de la primera mitad de 2025.</p>
+            <p class="small"><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">Estudio de METR</a> · <a href="https://metr.org/blog/2026-02-24-uplift-update/">Actualización de 2026</a></p>
+          </article>
+        </div>
+        <div class="read rv">
+          <p class="tag">Para Neotech</p>
+          <p>El efecto cambia según el tipo de tarea y lo bien que el equipo conoce el código. Por eso el piloto compara tareas equivalentes de Neotech, con y sin IA, antes de tomar una decisión.</p>
+        </div>
       </div>
     </section>
 
-    <section id="piloto" class="pilot" aria-labelledby="piloto-title">
-      <h2 id="piloto-title">Qué medir en Neotech</h2>
-      <p class="sub">Proponemos empezar con un repositorio y un tipo de integración. El flujo de soporte también es una buena opción si los eventos de tickets están mejor registrados.</p>
-      <div>
-        <details open>
-          <summary>Desarrollo e integraciones</summary>
-          <dl>
-            <dt>Indicador principal</dt><dd>Mediana de horas desde la apertura del pull request hasta su integración. Registrar cuántos cambios se midieron.</dd>
-            <dt>Fuente</dt><dd>Eventos del repositorio, más CI/CD e incidentes si están disponibles.</dd>
-            <dt>Control de calidad</dt><dd>Defectos o retrabajos vinculados al cambio. Si hay datos de despliegue, registrar también fallos que requirieron intervención.</dd>
-          </dl>
-        </details>
-        <details>
-          <summary>Soporte técnico</summary>
-          <dl>
-            <dt>Indicador principal</dt><dd>Mediana de horas desde la apertura hasta la resolución de tickets de la misma clase y prioridad.</dd>
-            <dt>Fuente</dt><dd>Eventos y estados del portal de tickets.</dd>
-            <dt>Control de calidad</dt><dd>Porcentaje de tickets reabiertos dentro de una ventana acordada, con su denominador.</dd>
-          </dl>
-        </details>
+    <section id="piloto" aria-labelledby="piloto-title">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="tag">[ Piloto ]</p>
+          <h2 id="piloto-title">Qué medir en Neotech</h2>
+          <p class="sub">Proponemos empezar con un repositorio y un tipo de integración. El flujo de soporte también sirve si las órdenes y los tickets del portal Neotech están mejor registrados.</p>
+        </div>
+
+        <div class="rv">
+          <div class="tabs" role="tablist" aria-label="Flujo del piloto">
+            <button type="button" role="tab" id="tab-dev" aria-controls="panel-dev" aria-selected="true">Desarrollo e integraciones</button>
+            <button type="button" role="tab" id="tab-sop" aria-controls="panel-sop" aria-selected="false" tabindex="-1">Soporte técnico</button>
+          </div>
+
+          <div class="spec" role="tabpanel" id="panel-dev" aria-labelledby="tab-dev">
+            <div>
+              <p class="cap">Indicador principal</p>
+              <p class="formula"><b>mediana</b>( integrado − abierto ) h</p>
+              <p class="small">Mediana de horas desde la apertura del pull request hasta su integración. Se registra cuántos cambios se midieron.</p>
+            </div>
+            <div>
+              <p class="cap">Fuente</p>
+              <p class="formula">repo · <b>CI/CD</b> · incidentes</p>
+              <p class="small">Eventos del repositorio, más CI/CD e incidentes si están disponibles.</p>
+            </div>
+            <div>
+              <p class="cap">Control de calidad</p>
+              <p class="formula"><b>defectos</b> + retrabajo por cambio</p>
+              <p class="small">Defectos o retrabajos vinculados al cambio. Con datos de despliegue, también los fallos que requirieron intervención.</p>
+            </div>
+          </div>
+
+          <div class="spec" role="tabpanel" id="panel-sop" aria-labelledby="tab-sop" hidden>
+            <div>
+              <p class="cap">Indicador principal</p>
+              <p class="formula"><b>mediana</b>( resuelto − abierto ) h</p>
+              <p class="small">Mediana de horas desde la apertura hasta la resolución de tickets de la misma clase y prioridad.</p>
+            </div>
+            <div>
+              <p class="cap">Fuente</p>
+              <p class="formula">portal Neotech · <b>tickets</b></p>
+              <p class="small">Eventos y estados de las órdenes de servicio y los tickets del portal.</p>
+            </div>
+            <div>
+              <p class="cap">Control de calidad</p>
+              <p class="formula"><b>reabiertos</b> ÷ cerrados</p>
+              <p class="small">Porcentaje de tickets reabiertos dentro de una ventana acordada, con su denominador.</p>
+            </div>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li class="rv"><h3>Elegir y acordar</h3><p>Un flujo, un resultado de entrega y un control de calidad. Se acuerda quién registra los datos.</p></li>
+          <li class="rv" style="--d:1"><h3>Levantar la línea base</h3><p>De 2 a 4 semanas si hay historial suficiente. Se comparan tareas de tipo y alcance similar, dejando registrado cuándo se usó IA.</p></li>
+          <li class="rv" style="--d:2"><h3>Comparar y decidir</h3><p>Si la asignación lo permite, se alternan tareas similares con y sin IA. Volumen, tiempos y calidad se revisan juntos antes de decidir.</p></li>
+        </ol>
+
+        <div class="pilot-foot rv">
+          <p class="small">Si Neotech tiene datos de producción, puede sumar el tiempo del commit al despliegue y la tasa de despliegues fallidos. <a href="https://dora.dev/guides/dora-metrics/">Métricas de entrega de DORA</a></p>
+          <a class="btn btn-ink" id="descarga" download="ficha-piloto-neotech.csv" href="data:text/csv;charset=utf-8,Campo%3BDefinicion%3BResponsable%3BValor%0AFlujo%3BRepositorio%20o%20cola%20de%20tickets%3BLider%20del%20piloto%3B%0AIndicador%20de%20entrega%3BMediana%20de%20horas%20y%20numero%20de%20tareas%3BDueno%20de%20datos%3B%0AIndicador%20de%20calidad%3BDefectos%20o%20reaperturas%20en%20una%20ventana%20acordada%3BCalidad%3B%0ALinea%20base%3BPeriodo%20y%20valores%20medidos%3BDueno%20de%20datos%3B%0ARevision%3BEscalar%2C%20ajustar%20o%20detener%20el%20piloto%3BSponsor%20CTO%3B">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar ficha del piloto (CSV)</a>
+        </div>
       </div>
-      <ol class="steps">
-        <li>Elegir un flujo, definir un resultado de entrega y un control de calidad, y acordar quién registra los datos.</li>
-        <li>Levantar una línea base de 2 a 4 semanas si hay historial suficiente. Comparar tareas de tipo y alcance similar, dejando registrado cuándo se usó IA.</li>
-        <li>Si la asignación lo permite, alternar tareas similares con y sin IA. Revisar volumen, tiempos y calidad en conjunto antes de decidir.</li>
-      </ol>
-      <p class="small">Si Neotech dispone de datos de producción, puede sumar el tiempo del commit al despliegue y la tasa de despliegues fallidos. <a href="https://dora.dev/guides/dora-metrics/">Métricas de entrega de DORA</a></p>
-      <a class="button download" id="descarga" download="ficha-piloto-neotech.csv" href="data:text/csv;charset=utf-8,Campo%3BDefinicion%3BResponsable%3BValor%0AFlujo%3BRepositorio%20o%20cola%20de%20tickets%3BLider%20del%20piloto%3B%0AIndicador%20de%20entrega%3BMediana%20de%20horas%20y%20numero%20de%20tareas%3BDueno%20de%20datos%3B%0AIndicador%20de%20calidad%3BDefectos%20o%20reaperturas%20en%20una%20ventana%20acordada%3BCalidad%3B%0ALinea%20base%3BPeriodo%20y%20valores%20medidos%3BDueno%20de%20datos%3B%0ARevision%3BEscalar%2C%20ajustar%20o%20detener%20el%20piloto%3BSponsor%20CTO%3B">Descargar ficha del piloto (CSV)</a>
     </section>
 
-    <section class="outcome" aria-labelledby="salida-title">
-      <div>
-        <h2 id="salida-title">Con qué saldría el equipo</h2>
-        <p class="sub">El entregable del programa es un diagnóstico, una hoja de ruta y un plan de 90 días. Para Neotech, proponemos convertir ese plan en una ficha de piloto que Dirección de Tecnología pueda revisar y aprobar.</p>
-      </div>
-      <div class="card">
-        <h3>Criterios propuestos para dar por lista la ficha</h3>
-        <ul>
-          <li>Flujo elegido, indicador y control de calidad con fórmulas y fuentes claras.</li>
-          <li>Cuatro responsabilidades asignadas por Neotech. Dirección patrocina y toma la decisión, el líder del piloto coordina, el dueño de datos calcula las métricas y calidad revisa el retrabajo.</li>
-          <li>Línea base inicial cuando los datos estén disponibles, más una fecha y un criterio para revisar el piloto.</li>
-        </ul>
-        <p class="small">La implementación en producción depende de los accesos, la integración y la ejecución del equipo. El impacto se valida con el piloto.</p>
+    <section aria-labelledby="salida-title">
+      <div class="wrap outcome">
+        <div class="rv">
+          <div class="head">
+            <p class="tag">[ Resultado ]</p>
+            <h2 id="salida-title">Con qué saldría el equipo</h2>
+            <p class="sub">El programa entrega un diagnóstico, una hoja de ruta y un plan de 90 días. Para Neotech, proponemos convertir ese plan en una ficha de piloto que Dirección de Tecnología pueda revisar y aprobar.</p>
+          </div>
+          <div class="roles" aria-label="Responsabilidades del piloto">
+            <div class="role"><strong>Dirección de Tecnología</strong><span>Patrocina y toma la decisión</span></div>
+            <div class="role"><strong>Líder del piloto</strong><span>Coordina el trabajo</span></div>
+            <div class="role"><strong>Dueño de datos</strong><span>Calcula las métricas</span></div>
+            <div class="role"><strong>Calidad</strong><span>Revisa el retrabajo</span></div>
+          </div>
+        </div>
+        <div class="deliver">
+          <article class="panel rv"><h3>Roadmap de IA</h3><p class="small">Qué sí y qué no hace Neotech con IA en los próximos 1 a 2 años, por área.</p></article>
+          <article class="panel rv" style="--d:1"><h3>Plan de 90 días</h3><p class="small">Con responsables y métricas de productividad y retorno, revisado por los mentores.</p></article>
+          <article class="panel rv" style="--d:2">
+            <h3>Ficha del piloto, lista para aprobar</h3>
+            <ul class="ticks small">
+              <li>Flujo elegido, indicador y control de calidad con fórmulas y fuentes claras.</li>
+              <li>Las cuatro responsabilidades asignadas por Neotech.</li>
+              <li>Línea base inicial cuando los datos estén disponibles, más una fecha y un criterio para revisar el piloto.</li>
+            </ul>
+            <p class="small">La implementación en producción depende de los accesos, la integración y la ejecución del equipo. El impacto se valida con el piloto.</p>
+          </article>
+        </div>
       </div>
     </section>
-
-    <aside class="cta dark" aria-labelledby="cta-title">
-      <div><h2 id="cta-title">Validemos el primer flujo</h2><p>En 20 minutos podemos elegir el caso y revisar qué datos tiene disponibles Neotech.</p></div>
-      <a class="button" href="mailto:ricardo@30x.com?subject=Piloto%20de%20IA%20para%20Neotech">Coordinar con Ricardo</a>
-    </aside>
   </main>
-  <footer class="wrap">Propuesta de 30X para Neotech · AI Transformation for Enterprises</footer>
+
+  <aside class="dark cta" id="agendar" aria-labelledby="cta-title">
+    <div class="wrap cta-grid">
+      <div class="rv">
+        <p class="tag">[ Siguiente paso ]</p>
+        <h2 id="cta-title" style="margin-top:.9rem">Validemos el <em>primer flujo</em></h2>
+        <p>En 30 minutos elegimos el caso y revisamos qué datos tiene disponibles Neotech.</p>
+      </div>
+      <div class="contact rv" style="--d:1">
+        <a class="btn btn-signal" href="https://calendly.com/ricardo-30x/30min" target="_blank" rel="noopener">Agendar con Ricardo</a>
+        <a class="btn btn-ghost" href="https://wa.me/573005227092?text=Hola%20Ricardo%2C%20quiero%20revisar%20el%20piloto%20de%20IA%20para%20Neotech" target="_blank" rel="noopener">WhatsApp +57 300 522 7092</a>
+        <p class="mail">o escribe a <a href="mailto:ricardo@30x.com?subject=Piloto%20de%20IA%20para%20Neotech">ricardo@30x.com</a></p>
+      </div>
+    </div>
+    <div class="wrap">
+      <footer><span>Propuesta de 30X para Neotech · AI Transformation for Enterprises</span><span>Cohorte diciembre 2026</span></footer>
+    </div>
+  </aside>
+
+  <script>
+  (function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var all = document.querySelectorAll('.rv, .timeline, .study');
+
+    /* Revelado al hacer scroll, con respaldo para que nada quede oculto */
+    function show(el){ el.classList.add('in'); if (el.dataset && el.querySelector) count(el); }
+    if (reduce || !('IntersectionObserver' in window)) { all.forEach(show); }
+    else {
+      var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ show(e.target); io.unobserve(e.target); } }); }, {threshold:.15, rootMargin:'0px 0px -6% 0px'});
+      all.forEach(function(el){ io.observe(el); });
+      setTimeout(function(){ all.forEach(function(el){ if(el.getBoundingClientRect().top < innerHeight) show(el); }); }, 2500);
+    }
+
+    /* Cifras que cuentan hacia arriba */
+    function count(scope){
+      var m = scope.querySelector && scope.querySelector('[data-count]');
+      if (!m || m.dataset.done || reduce) return;
+      m.dataset.done = 1;
+      var to = parseFloat(m.dataset.count), dec = +m.dataset.dec, t0 = null;
+      function fmt(v){ return '+' + v.toFixed(dec).replace('.', ',') + ' %'; }
+      function step(t){ if(!t0) t0 = t; var p = Math.min((t - t0) / 1400, 1); var e = 1 - Math.pow(1 - p, 3); m.textContent = fmt(to * e); if (p < 1) requestAnimationFrame(step); else m.textContent = fmt(to); }
+      requestAnimationFrame(step);
+    }
+
+    /* Terminal: escribe los pasos del piloto una vez */
+    var term = document.getElementById('term');
+    if (term && !reduce) {
+      var lines = Array.prototype.slice.call(term.querySelectorAll('p'));
+      var html = lines.map(function(l){ return l.innerHTML; });
+      lines.forEach(function(l){ l.style.visibility = 'hidden'; });
+      var i = 0;
+      function next(){
+        if (i >= lines.length) return;
+        var l = lines[i], isCmd = !!l.querySelector('.p');
+        l.style.visibility = 'visible';
+        if (isCmd) {
+          var full = l.textContent.replace(/^\$\s*/, ''), k = 0;
+          l.innerHTML = '<span class="p">$</span> <span class="t"></span><span class="caret"></span>';
+          var t = l.querySelector('.t');
+          (function type(){ k++; t.textContent = full.slice(0, k); if (k < full.length) setTimeout(type, 22 + Math.random() * 30); else { l.innerHTML = html[i]; i++; setTimeout(next, 260); } })();
+        } else { l.innerHTML = html[i]; i++; setTimeout(next, 420); }
+      }
+      setTimeout(next, 900);
+    }
+
+    /* Pestañas del piloto */
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    function select(tab){
+      tabs.forEach(function(t){
+        var on = t === tab, p = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; p.hidden = !on;
+      });
+    }
+    tabs.forEach(function(t, n){
+      t.addEventListener('click', function(){ select(t); });
+      t.addEventListener('keydown', function(e){
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var j = (n + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length; select(tabs[j]); tabs[j].focus(); }
+      });
+    });
+
+    /* Lluvia de consola en los bordes del hero (estética Neotech) */
+    var cv = document.getElementById('rain');
+    if (cv && !reduce && cv.getContext) {
+      var ctx = cv.getContext('2d'), w, h, cols, drops, run = true, last = 0;
+      var glyphs = '01<>/{}[]$#=+;:NEOTECH', fs = 15;
+      function size(){
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#070a08'; ctx.fillRect(0, 0, w, h);
+        cols = Math.ceil(w / fs); drops = []; for (var c = 0; c < cols; c++) drops.push(Math.random() * -h / fs);
+      }
+      function frame(t){
+        if (!run) return;
+        requestAnimationFrame(frame);
+        if (t - last < 55) return; last = t;
+        ctx.fillStyle = 'rgba(7,10,8,.14)'; ctx.fillRect(0, 0, w, h);
+        ctx.font = fs + 'px "Share Tech Mono", monospace';
+        for (var c = 0; c < cols; c++) {
+          var y = drops[c] * fs;
+          ctx.fillStyle = Math.random() > .96 ? '#c8f5ca' : 'rgba(76,175,80,.75)';
+          ctx.fillText(glyphs.charAt(Math.random() * glyphs.length | 0), c * fs, y);
+          drops[c] = (y > h && Math.random() > .975) ? 0 : drops[c] + 1;
+        }
+      }
+      size(); addEventListener('resize', size);
+      new IntersectionObserver(function(es){ var v = es[0].isIntersecting; if (v && !run) { run = true; requestAnimationFrame(frame); } run = v; }).observe(cv);
+      requestAnimationFrame(frame);
+    }
+  })();
+  </script>
 </body>
 </html>
